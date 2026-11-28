@@ -18,6 +18,7 @@ import qrCD from "./assets/qr/qr-cd-league.png";
 import { seasonMeta, fallbackDivision } from "./data/waahlData";
 
 import { fetchWaahlLeagueData } from "./utils/fetchWaahlLeagueData";
+import { scrollToElement } from "./wixAutoHeight.js";
 
 const AB_REGISTRATION_URL =
   "https://tms.ezfacility.com/OnlineRegistrations/Register.aspx?CompanyID=8390&GroupID=4142914";
@@ -165,9 +166,7 @@ export default function App() {
                   className="heroChip heroChipButton heroChipRegister"
                   onClick={(e) => {
                     e.preventDefault();
-                    document
-                      .getElementById("spring-season")
-                      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+                    scrollToElement(document.getElementById("spring-season"));
                   }}
                 >
                   <span className="heroChipLabel">Winter/Spring Registration is LIVE!</span>

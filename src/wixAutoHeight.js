@@ -201,3 +201,46 @@ export function initWixAutoHeight() {
     }
   };
 }
+
+const SCROLL_MESSAGE_TYPE = "VITE_SCROLL_TO";
+
+/*
+  Scroll to an element inside the embed.
+
+  Inside Wix the iframe is auto-sized to
+  its full content height, so the iframe
+  never scrolls itself — the parent page
+  has to. Desktop Chrome forwards
+  scrollIntoView to the parent, but mobile
+  browsers don't, so we also tell the Wix
+  custom element where the target sits
+  (px from the top of the iframe) and let
+  it scroll its own window.
+*/
+export function scrollToElement(element) {
+  if (!element) {
+    return;
+  }
+
+  if (
+    typeof window !== "undefined" &&
+    window.parent !== window
+  ) {
+    window.parent.postMessage(
+      {
+        type: SCROLL_MESSAGE_TYPE,
+        top: Math.round(
+          element.getBoundingClientRect().top +
+            window.scrollY
+        ),
+        pathname: window.location.pathname,
+      },
+      "*"
+    );
+  }
+
+  element.scrollIntoView({
+    behavior: "smooth",
+    block: "start",
+  });
+}
