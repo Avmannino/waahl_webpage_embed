@@ -140,7 +140,11 @@ export default function ScheduleTable({ title = "Upcoming / League Schedule", ro
                   </td>
                   <td className="scheduleTimeCol">{row.time}</td>
                   <td className="matchupCell scheduleMatchupCol">
-                    {row.home} <span className="vs">vs</span> {row.away}
+                    {row.matchup || (
+                      <>
+                        {row.home} <span className="vs">vs</span> {row.away}
+                      </>
+                    )}
                   </td>
                   {!isMobile ? <td>{row.rink || "Wings Arena"}</td> : null}
                   <td className="scheduleTypeCol">{row.gameType || "-"}</td>
